@@ -1,6 +1,6 @@
 [package]
 name = "bilibili-dynamic-arona-plugin"
-version = "0.1.12"
+version = "0.1.13"
 edition = "2024"
 license = "AGPL-3.0-only"
 description = "B 站动态/直播订阅推送插件：插入 Arona-rs 框架运行，命令与配置不依赖任何前置插件"
@@ -16,11 +16,8 @@ path = "src/lib.rs"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# 框架仓与本插件仓同在 G:\rustprojects 下，所以写得成相对路径——整仓挪盘时这一行不用跟着改。
-# 发版时要换成 git 标签或 crates.io，见框架仓库 PLUGIN_DEVELOPMENT.md §16：
-#   arona = { package = "arona-rs", git = "https://github.com/YuLinLoli/Arona-rs", tag = "v1.1.0", default-features = false }
-# default-features = false 是硬要求：gui 由宿主决定，插件带上会把 eframe/wgpu 整条链拖进 dll。
-arona = { package = "arona-rs", path = "../Arona-rs/crates/arona", version = "1.1.0", default-features = false }
+# 本地与发布构建共用相邻的框架源码。ABI 由框架导出，GUI 仅在宿主开启。
+arona = { package = "arona-rs", path = "../Arona-rs/crates/arona", version = "1.7.0", default-features = false }
 tokio = { version = "1", features = ["full"] }
 futures-util = "0.3"
 serde = { version = "1", features = ["derive"] }

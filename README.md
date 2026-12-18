@@ -13,8 +13,8 @@ B 站动态 / 直播 / 番剧订阅推送插件，**Arona-rs 框架**的 dll 插
 
 ## 安装
 
-1. 先有 Arona-rs 框架，**符号布局要对上**：这一版插件是布局 10（启动日志里那行
-   `[Arona] 插件 ABI 握手通过: 布局 10` 就是判据），对应框架 `v1.2.2` 及以上。
+1. 插件 `v0.1.13` 适用于 Arona-rs `v1.7.0`（符号布局 11）。启动日志中应显示
+   `[Arona] 插件 ABI 握手通过: 布局 11`。
    混了版本不会静默出错，装载那一步会直接拒载并说明差在哪。
    框架 1.2.1 起握手只比布局号 + 工具链指纹，契约版本与 crate 版本都已从判据里删掉；
    也正因指纹串去掉了 `arona/<版本>` 前缀（比对是全等），1.2.0 及更早编的插件在 1.2.1
@@ -2088,10 +2088,10 @@ cargo build --release          # 加了 --target 三元组时产物在 target/<�
 框架依赖走同级目录的相对路径（插件仓与框架仓都在 `G:\rustprojects` 下，仓库整体挪盘时这一行不用跟着改）：
 
 ```toml
-arona = { package = "arona-rs", path = "../Arona-rs/crates/arona", version = "1.1.0", default-features = false }
+arona = { package = "arona-rs", path = "../Arona-rs/crates/arona", version = "1.7.0", default-features = false }
 ```
 
-发版时换成 git 标签或 crates.io 那一行（见 `Cargo.toml` 注释）。`default-features = false` 是硬要求：
+发布构建会在相邻目录检出框架 `v1.7.0`。请保留 `default-features = false`。
 GUI 由宿主决定，插件带上 `gui` 会把 `eframe`/`wgpu` 整条链拖进 dll。
 
 本 crate 没有 `main`，也不能独立运行——OneBot 连接、运行时、配置读写、发消息全部用框架的预制出口。
